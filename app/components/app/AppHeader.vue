@@ -29,11 +29,11 @@ const toggleColorMode = () => {
 
 const colorModeIcon = computed(() => {
   if (colorMode.preference === 'system') {
-    return 'i-heroicons-computer-desktop'
+    return 'i-lucide-monitor'
   } else if (colorMode.preference === 'light') {
-    return 'i-heroicons-sun'
+    return 'i-lucide-sun'
   } else {
-    return 'i-heroicons-moon'
+    return 'i-lucide-moon'
   }
 })
 
@@ -54,13 +54,14 @@ const { formattedDownloads, isLoading } = useZapDownloads()
 
     <template #right>
       <div class="inline-flex items-center gap-2">
-        <div
+        <span
           v-if="!isLoading && formattedDownloads"
-          class="header-downloads hidden lg:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border theme-border bg-white/70 dark:bg-white/5 backdrop-blur-sm text-xs font-medium theme-text-muted"
+          class="hidden lg:inline-flex items-center gap-2 px-2 text-xs font-mono tabular-nums theme-text-muted"
+          :title="`${formattedDownloads} Packagist downloads`"
         >
-          <UIcon name="i-heroicons-arrow-down-tray" class="w-3.5 h-3.5 text-primary" />
-          <span>{{ formattedDownloads }}</span>
-        </div>
+          <UIcon name="i-lucide-download" class="size-4" />
+          {{ formattedDownloads }}
+        </span>
 
         <UButton
           :to="githubUrl"

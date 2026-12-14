@@ -94,7 +94,7 @@ export default defineAppConfig({
   },
   docus: {
     title: 'Laravel Zap - Schedule Management for Laravel',
-    description: 'Flexible schedule and calendar management for modern Laravel applications. Manage availabilities, appointments, blocked times and custom schedules effortlessly.',
+    description: 'Flexible schedule and calendar management for modern Laravel applications. Manage availabilities, appointments, blocked times and custom schedules.',
     image: '/social-card.png',
     socials: {
       twitter: 'LudovicGuenet',
@@ -124,9 +124,8 @@ export default defineAppConfig({
     },
     footer: {
       credits: {
-        icon: 'IconDocus',
-        text: 'Made with 💛 by Laravel Jutsu',
-        href: 'https://www.youtube.com/@LaravelJutsu',
+        text: 'Laravel Zap on GitHub',
+        href: 'https://github.com/ludoguenet/laravel-zap',
       },
     },
   },

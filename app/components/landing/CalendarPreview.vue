@@ -1,138 +1,82 @@
 <template>
-  <div class="w-full max-w-2xl mx-auto">
-    <div
-      class="calendar-stack-wrapper"
-      aria-label="Calendar preview showing today's events"
-    >
-      <!-- Depth cards for visual layering -->
-      <div class="calendar-depth-card calendar-depth-card--2" aria-hidden="true" />
-      <div class="calendar-depth-card calendar-depth-card--1" aria-hidden="true" />
+  <figure
+    class="dayview w-full text-left"
+    aria-label="Day view of a practitioner's schedule built with Laravel Zap"
+  >
+    <header class="dayview__header">
+      <div>
+        <p class="dayview__date">
+          Dr. Williams
+        </p>
+        <p class="dayview__meta mt-1">
+          Monday, March 16 · Room 2
+        </p>
+      </div>
+      <span class="dayview__meta time">2 booked · 1 open</span>
+    </header>
 
-      <!-- Calendar card -->
-      <div class="calendar-card">
-        <!-- Header -->
-        <div class="calendar-card__header">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="flex items-center gap-2">
-                <p class="calendar-header__label">
-                  Today
-                </p>
-                <span class="live-dot" aria-label="Live calendar" />
-              </div>
-              <div class="flex items-baseline gap-2 mt-1">
-                <h2 class="calendar-card__date">
-                  March 15
-                </h2>
-                <span class="calendar-card__year">2026</span>
-              </div>
-            </div>
-            <div class="calendar-icon-wrapper">
-              <UIcon
-                name="i-heroicons-calendar-days"
-                class="w-4 h-4"
-              />
-            </div>
-          </div>
+    <div class="dayview__grid">
+      <div class="dayview__hours time" aria-hidden="true">
+        <div v-for="hour in hours" :key="hour" class="dayview__hour">
+          {{ hour }}
         </div>
+      </div>
 
-        <!-- Events list -->
-        <div class="calendar-events">
-          <!-- Event 1 - Patient Appointment -->
-          <div class="calendar-event">
-            <div class="calendar-event__time">
-              <span class="calendar-event__time-value">9:00</span>
-              <span class="calendar-event__time-period">AM</span>
-            </div>
-            <div class="calendar-event__body calendar-event__body--primary">
-              <div class="calendar-event__content">
-                <h3 class="calendar-event__title">
-                  Emma Thompson
-                </h3>
-                <p class="calendar-event__description">
-                  Cleaning • 45 min
-                </p>
-                <div class="calendar-event__metadata">
-                  <span class="calendar-event__meta-item">
-                    <UIcon name="i-heroicons-map-pin" class="w-3 h-3" />
-                    Room 2
-                  </span>
-                  <span class="calendar-event__meta-item">
-                    <UIcon name="i-heroicons-user" class="w-3 h-3" />
-                    Dr. Williams
-                  </span>
-                </div>
-              </div>
-              <div class="calendar-event__indicator calendar-event__indicator--primary" />
-            </div>
-          </div>
-
-          <!-- Event 2 - Clean Up Room -->
-          <div class="calendar-event">
-            <div class="calendar-event__time">
-              <span class="calendar-event__time-value">9:45</span>
-              <span class="calendar-event__time-period">AM</span>
-            </div>
-            <div class="calendar-event__body calendar-event__body--secondary">
-              <div class="calendar-event__content">
-                <h3 class="calendar-event__title">
-                  Clean Up Room 2
-                </h3>
-                <p class="calendar-event__description">
-                  Sterilization • 15 min
-                </p>
-              </div>
-              <div class="calendar-event__indicator calendar-event__indicator--secondary" />
-            </div>
-          </div>
-
-          <!-- Event 3 - Next Patient -->
-          <div class="calendar-event">
-            <div class="calendar-event__time">
-              <span class="calendar-event__time-value">10:00</span>
-              <span class="calendar-event__time-period">AM</span>
-            </div>
-            <div class="calendar-event__body calendar-event__body--primary">
-              <div class="calendar-event__content">
-                <h3 class="calendar-event__title">
-                  James Anderson
-                </h3>
-                <p class="calendar-event__description">
-                  Root Canal • 1h 30min
-                </p>
-                <div class="calendar-event__metadata">
-                  <span class="calendar-event__meta-item">
-                    <UIcon name="i-heroicons-map-pin" class="w-3 h-3" />
-                    Room 2
-                  </span>
-                  <span class="calendar-event__meta-item">
-                    <UIcon name="i-heroicons-user" class="w-3 h-3" />
-                    Dr. Williams
-                  </span>
-                </div>
-              </div>
-              <div class="calendar-event__indicator calendar-event__indicator--primary" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Footer -->
-        <div class="calendar-footer">
-          <div class="flex items-center justify-between">
-            <span class="calendar-footer__text">
-              3 events today
-            </span>
-            <button class="calendar-footer__link">
-              View all
-              <UIcon name="i-heroicons-arrow-right" class="w-4 h-4" />
-            </button>
-          </div>
+      <div class="dayview__track">
+        <div
+          v-for="slot in slots"
+          :key="slot.from"
+          class="slot"
+          :class="[`slot--${slot.kind}`, { 'slot--inline': slot.span <= 2 }]"
+          :style="{ '--start': slot.start, '--span': slot.span }"
+        >
+          <p class="slot__title">
+            {{ slot.title }}
+          </p>
+          <p class="slot__meta time">
+            {{ slot.from }}–{{ slot.to }}<template v-if="slot.meta">
+              · {{ slot.meta }}
+            </template>
+          </p>
         </div>
       </div>
     </div>
-  </div>
+
+    <footer class="dayview__legend">
+      <span class="dayview__key">
+        <span class="dayview__swatch" style="background: var(--ui-color-primary-500)" />
+        Appointment
+      </span>
+      <span class="dayview__key">
+        <span class="dayview__swatch" style="background: var(--ui-border-accented)" />
+        Blocked
+      </span>
+      <span class="dayview__key">
+        <span class="dayview__swatch" style="border: 1px dashed var(--ui-border-accented)" />
+        Bookable
+      </span>
+    </footer>
+  </figure>
 </template>
 
 <script setup lang="ts">
-// Pure visual component - no interactive logic needed
+type Slot = {
+  kind: 'appointment' | 'blocked' | 'open'
+  title: string
+  from: string
+  to: string
+  start: number // 15-minute rows from 09:00
+  span: number // length in 15-minute rows
+  meta?: string
+}
+
+const hours = ['09:00', '10:00', '11:00', '12:00']
+
+const slots: Slot[] = [
+  { kind: 'appointment', title: 'Emma Thompson', from: '09:00', to: '09:45', start: 0, span: 3, meta: 'Cleaning' },
+  { kind: 'blocked', title: 'Sterilization', from: '09:45', to: '10:00', start: 3, span: 1 },
+  { kind: 'appointment', title: 'James Anderson', from: '10:00', to: '11:30', start: 4, span: 6, meta: 'Root canal' },
+  { kind: 'open', title: 'Bookable', from: '11:30', to: '12:00', start: 10, span: 2 },
+  { kind: 'blocked', title: 'Lunch break', from: '12:00', to: '13:00', start: 12, span: 4 },
+]
 </script>

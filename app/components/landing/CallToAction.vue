@@ -10,34 +10,33 @@ const { data: quickstartSnippet } = await useAsyncData(
     id="api"
     orientation="horizontal"
     reverse
-    headline="Developer-friendly API"
     class="landing-section landing-section--divider"
     :ui="{
       container: 'max-w-6xl py-0 sm:py-0 lg:py-0',
       headline: 'justify-start',
-      title: 'text-left',
+      title: 'text-left font-medium',
       description: 'text-left',
     }"
   >
+    <template #headline>
+      <span class="landing-eyebrow">API</span>
+    </template>
+
     <template #title>
-      Ship calendar <span class="text-gradient">features</span>, not calendar headaches.
+      Describe a schedule in one fluent chain
     </template>
 
     <template #description>
-      Connect schedules to your models and return accurate availability fast.
+      Attach availability to a model, repeat it weekly, then ask for bookable slots or check a single time range.
     </template>
 
     <template #body>
-      <p class="leading-relaxed text-sm md:text-base theme-text-muted">
-        Zap gives you a <strong>clean, fluent API</strong> to <strong>enable booking on any model</strong>: define <strong>availability</strong>, add <strong>recurring rules</strong>, and return <strong>bookable slots</strong>.
-      </p>
-      <p class="mt-4 leading-relaxed text-sm md:text-base theme-text-muted">
-        Zap handles time logic so your team can focus on UX and growth.
+      <p class="text-sm md:text-base leading-relaxed theme-text-muted">
+        Zap handles periods, recurrence and overlap checks, so your team can spend its time on the booking screens people use.
       </p>
     </template>
 
-    <!-- Quick start snippet rendered via @nuxt/content (Docus) -->
-    <div class="rounded-xl overflow-hidden">
+    <div>
       <ContentRenderer
         v-if="quickstartSnippet"
         :value="quickstartSnippet"

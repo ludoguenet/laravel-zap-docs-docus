@@ -1,128 +1,68 @@
+<script setup lang="ts">
+const columns = [
+  {
+    title: 'Learn',
+    links: [
+      { label: 'Docs', to: '/docs/getting-started/introduction' },
+      { label: 'Quick start', to: '/docs/getting-started/quick-start' },
+      { label: 'Guides', to: '/docs/guides/schedule-patterns' },
+      { label: 'API', to: '/docs/guides/query-check' },
+    ],
+  },
+  {
+    title: 'Support',
+    links: [
+      { label: 'Issues', href: 'https://github.com/ludoguenet/laravel-zap/issues' },
+      { label: 'Contact', href: 'mailto:ludo@epekta.com' },
+    ],
+  },
+  {
+    title: 'Social',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/ludoguenet/laravel-zap' },
+      { label: 'X', href: 'https://x.com/LudovicGuenet' },
+    ],
+  },
+]
+</script>
+
 <template>
-  <footer class="footer-shell py-16 md:py-20">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 mb-14 items-start">
-        <div class="space-y-6">
-          <div class="flex items-center gap-3">
-            <img
-              src="/logo.png"
-              class="h-14 w-auto"
-              alt="Laravel Zap logo"
-            >
-            <div>
-              <p class="text-sm font-semibold text-primary">Laravel Zap</p>
-              <p class="text-sm theme-text-muted">Scheduling made calm and consistent.</p>
-            </div>
-          </div>
-          <p class="text-sm theme-text-muted leading-relaxed">
-            Build predictable schedules with minimal fuss. Zap stays out of your way while keeping your calendar logic reliable.
+  <footer class="footer-shell py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div class="max-w-sm">
+          <img
+            src="/logo.png"
+            class="h-10 w-auto"
+            alt="Laravel Zap"
+          >
+          <p class="mt-4 text-sm leading-relaxed theme-text-muted">
+            Schedules, availability and bookable slots for Laravel. Open source and actively maintained.
           </p>
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border theme-border bg-white/80 dark:bg-white/5 backdrop-blur-sm text-xs font-medium theme-text-muted">
-            <span class="h-2 w-2 rounded-full bg-primary animate-pulse" />
-            <span>Production-ready & actively maintained</span>
-          </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 md:gap-8">
-          <div>
-            <h3 class="text-sm font-semibold theme-text mb-4 uppercase tracking-wider">
-              Learn
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <div v-for="column in columns" :key="column.title">
+            <h3 class="text-sm font-medium theme-text">
+              {{ column.title }}
             </h3>
-            <ul class="space-y-3">
-              <li>
+            <ul class="mt-4 space-y-3">
+              <li v-for="link in column.links" :key="link.label">
                 <NuxtLink
-                  to="/docs/getting-started/introduction"
-                  class="footer-link text-sm block"
+                  v-if="link.to"
+                  :to="link.to"
+                  class="footer-link text-sm"
                 >
-                  Docs
+                  {{ link.label }}
                 </NuxtLink>
-              </li>
-              <li>
-                <NuxtLink
-                  to="/docs/getting-started/quick-start"
-                  class="footer-link text-sm block"
-                >
-                  Quickstart
-                </NuxtLink>
-              </li>
-              <li>
-                <NuxtLink
-                  to="/docs/guides/schedule-patterns"
-                  class="footer-link text-sm block"
-                >
-                  Guides
-                </NuxtLink>
-              </li>
-              <li>
-                <NuxtLink
-                  to="/docs/guides/query-check"
-                  class="footer-link text-sm block"
-                >
-                  API
-                </NuxtLink>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="text-sm font-semibold theme-text mb-4 uppercase tracking-wider">
-              Support
-            </h3>
-            <ul class="space-y-3">
-              <li>
                 <a
-                  href="https://github.com/ludoguenet/laravel-zap/issues"
-                  target="_blank"
+                  v-else
+                  :href="link.href"
+                  :target="link.href?.startsWith('http') ? '_blank' : undefined"
                   rel="noopener"
-                  class="footer-link text-sm block"
+                  class="footer-link text-sm"
                 >
-                  Issues
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:ludo@epekta.com"
-                  class="footer-link text-sm block"
-                >
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="text-sm font-semibold theme-text mb-4 uppercase tracking-wider">
-              Social
-            </h3>
-            <ul class="space-y-3">
-              <li>
-                <a
-                  href="https://x.com/LudovicGuenet"
-                  target="_blank"
-                  rel="noopener"
-                  class="footer-link text-sm block"
-                >
-                  X (Twitter)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/ludoguenet/laravel-zap"
-                  target="_blank"
-                  rel="noopener"
-                  class="footer-link text-sm block"
-                >
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.youtube.com/@LaravelJutsu"
-                  target="_blank"
-                  rel="noopener"
-                  class="footer-link text-sm block"
-                >
-                  YouTube
+                  {{ link.label }}
                 </a>
               </li>
             </ul>
@@ -130,15 +70,20 @@
         </div>
       </div>
 
-      <div class="border-t theme-border pt-10">
-        <p class="text-xs theme-text-muted text-center leading-relaxed">
-          &copy; Laravel Zap {{ new Date().getFullYear() }}. All rights reserved. Powered by Nuxt.
+      <div class="mt-12 pt-8 border-t theme-border flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-xs theme-text-muted">
+          © {{ new Date().getFullYear() }} Laravel Zap
+        </p>
+        <p class="text-xs theme-text-muted">
+          Need a booking app built?
+          <a
+            href="https://goblin-studio.com"
+            target="_blank"
+            rel="noopener"
+            class="font-medium theme-text underline decoration-[var(--ui-border-accented)] underline-offset-4 hover:decoration-current"
+          >Goblin Studio</a>, French agency
         </p>
       </div>
     </div>
   </footer>
 </template>
-
-<style scoped>
-/* Minimal footer */
-</style>

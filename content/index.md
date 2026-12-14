@@ -4,11 +4,8 @@ description: Laravel package for managing availabilities, appointments, blocked 
 seo:
   ogImage: '/social-card.png'
   title: 'Laravel Zap - Calendar & Schedule Management'
-  description: 'A powerful Laravel package to manage availabilities, appointments, and custom schedules without the hassle.'
+  description: 'A Laravel package to manage availabilities, appointments, blocked times and custom schedules for any model.'
 ---
-
-:::LandingLaravelJutsuBanner
-:::
 
 :::LandingHero
 :::
@@ -26,4 +23,7 @@ seo:
 :::
 
 :::LandingClosingCta
+:::
+
+:::LandingAgency
 :::

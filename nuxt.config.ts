@@ -110,7 +110,7 @@ export default defineNuxtConfig({
             ],
             meta: [
                 { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-                { name: 'theme-color', content: '#f97316' },
+                { name: 'theme-color', content: '#f7f4ee' },
 
                 // PWA
                 { name: 'mobile-web-app-capable', content: 'yes' },
@@ -127,8 +127,8 @@ export default defineNuxtConfig({
     },
     fonts: {
         families: [
-            { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700] },
-            { name: 'JetBrains Mono', provider: 'google', weights: [400, 500, 600] },
+            { name: 'Inter', provider: 'google', weights: [400, 500, 600] },
+            { name: 'JetBrains Mono', provider: 'google', weights: [400, 500] },
         ],
     },
     content: {

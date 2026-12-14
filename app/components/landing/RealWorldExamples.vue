@@ -1,77 +1,71 @@
+<script setup lang="ts">
+const examples = [
+  {
+    label: 'Doctor appointments',
+    icon: 'i-lucide-stethoscope',
+    title: 'Practitioner calendars',
+    description: 'Keep practitioner calendars accurate and show patients only the slots they can actually book.',
+    to: '/docs/guides/real-world-examples#doctor-appointment-system',
+  },
+  {
+    label: 'Meeting rooms',
+    icon: 'i-lucide-door-open',
+    title: 'Shared rooms without collisions',
+    description: 'Coordinate shared spaces and stop two teams from booking the same room at the same time.',
+    to: '/docs/guides/real-world-examples#meeting-room-booking',
+  },
+  {
+    label: 'Shift management',
+    icon: 'i-lucide-users',
+    title: 'Shift coverage at a glance',
+    description: 'Plan rotations and time off once, then check who is available for any period.',
+    to: '/docs/guides/real-world-examples#employee-shift-management',
+  },
+]
+</script>
+
 <template>
   <UPageSection
     id="examples"
-    headline="Proven in real products"
-    class="landing-section landing-section--divider py-16 md:py-20"
+    class="landing-section landing-section--divider"
     :ui="{
       container: 'max-w-6xl py-0 sm:py-0 lg:py-0',
-      header: 'max-w-3xl mx-auto',
+      header: 'max-w-2xl',
+      headline: 'justify-start',
+      title: 'text-left font-medium',
+      description: 'text-left',
     }"
   >
+    <template #headline>
+      <span class="landing-eyebrow">Use cases</span>
+    </template>
+
     <template #title>
-      One booking engine for <span class="text-gradient">every</span> scheduling use case.
+      One scheduling engine for clinics, rooms and shifts
     </template>
 
     <template #description>
-      Use the same calendar foundation across healthcare, teams, and operations.
+      The same models and rules cover healthcare, shared spaces and team planning.
     </template>
 
     <template #body>
       <UPageGrid>
-        <UPageCard variant="subtle" spotlight spotlight-color="secondary">
-          <template #header>
-            <p class="label-secondary">
-              Doctor appointments
-            </p>
-          </template>
+        <UPageCard
+          v-for="example in examples"
+          :key="example.title"
+          variant="outline"
+          :to="example.to"
+          :title="example.title"
+          :description="example.description"
+          :ui="{ title: 'font-medium' }"
+        >
           <template #leading>
-            <span class="icon-chip" style="background-color: color-mix(in srgb, #ef4444 8%, transparent); border-color: color-mix(in srgb, #ef4444 22%, transparent); color: #ef4444;">
-              <UIcon name="i-heroicons-heart" class="w-5 h-5" />
-            </span>
-          </template>
-          <template #title>
-            Fill calendars, not admin queues
-          </template>
-          <template #description>
-            Keep practitioner calendars accurate and show patients only slots they can actually book.
-          </template>
-        </UPageCard>
-
-        <UPageCard variant="subtle" spotlight spotlight-color="secondary">
-          <template #header>
-            <p class="label-secondary">
-              Meeting rooms
-            </p>
-          </template>
-          <template #leading>
-            <span class="icon-chip icon-chip--blue">
-              <UIcon name="i-heroicons-building-office-2" class="w-5 h-5" />
-            </span>
-          </template>
-          <template #title>
-            Reliable room utilization
-          </template>
-          <template #description>
-            Coordinate shared spaces with confidence and eliminate scheduling collisions.
-          </template>
-        </UPageCard>
-
-        <UPageCard variant="subtle" spotlight spotlight-color="secondary">
-          <template #header>
-            <p class="label-secondary">
-              Shift management
-            </p>
-          </template>
-          <template #leading>
-            <span class="icon-chip icon-chip--green">
-              <UIcon name="i-heroicons-users" class="w-5 h-5" />
-            </span>
-          </template>
-          <template #title>
-            Clear shift coverage
-          </template>
-          <template #description>
-            Plan rotations and time off once, then instantly check who is available.
+            <div class="flex items-center gap-3">
+              <span class="icon-chip">
+                <UIcon :name="example.icon" class="size-[18px]" />
+              </span>
+              <span class="label-secondary">{{ example.label }}</span>
+            </div>
           </template>
         </UPageCard>
       </UPageGrid>

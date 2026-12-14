@@ -1,50 +1,85 @@
 <template>
   <UPageSection
     id="features"
-    headline="Why teams choose Laravel Zap"
-    class="landing-section landing-section--divider landing-section--highlight"
+    class="landing-section landing-section--divider"
     :ui="{
       container: 'max-w-6xl py-0 sm:py-0 lg:py-0',
-      header: 'max-w-3xl',
+      header: 'max-w-2xl',
       headline: 'justify-start',
-      title: 'text-left',
+      title: 'text-left font-medium',
       description: 'text-left',
     }"
   >
+    <template #headline>
+      <span class="landing-eyebrow">Features</span>
+    </template>
+
     <template #title>
-      Everything you need to run a <span class="text-gradient">premium</span> booking calendar.
+      The scheduling rules a booking calendar needs, in one engine
     </template>
 
     <template #description>
-      Keep your scheduling logic in one reliable engine and deliver a smoother booking experience.
+      Keep time logic out of your controllers and let one package answer who is free and when.
     </template>
 
     <template #body>
-      <UPageGrid>
-        <UPageCard variant="subtle" spotlight spotlight-color="primary" title="Availability that converts" description="Turn working hours, blocked periods, and appointments into clear bookable slots your users can trust.">
-          <template #leading>
-            <span class="icon-chip">
-              <UIcon name="i-heroicons-calendar-days" class="w-5 h-5" />
-            </span>
-          </template>
-        </UPageCard>
+      <div class="grid gap-4 md:grid-cols-3">
+        <!-- Availability becomes bookable slots -->
+        <article class="feature">
+          <div class="feature__visual" aria-hidden="true">
+            <div class="flex flex-col gap-2 w-full">
+              <div class="flex gap-1">
+                <span class="fv-bar fv-bar--open" style="flex: 3">09:00–12:00</span>
+                <span class="fv-bar fv-bar--blocked" style="flex: 1" />
+                <span class="fv-bar fv-bar--open" style="flex: 3">13:00–17:00</span>
+              </div>
+              <div class="flex gap-1">
+                <span v-for="t in ['09:00', '10:00', '11:00', '13:00', '14:00']" :key="t" class="fv-chip time">{{ t }}</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="feature__title">
+            Availability becomes bookable slots
+          </h3>
+          <p class="feature__text">
+            Combine working hours, blocked periods and existing appointments into the slots your users can actually book.
+          </p>
+        </article>
 
-        <UPageCard variant="subtle" spotlight spotlight-color="primary" title="Conflict-free by default" description="Set overlap rules once and let Zap protect your calendar from double-bookings.">
-          <template #leading>
-            <span class="icon-chip icon-chip--blue">
-              <UIcon name="i-heroicons-adjustments-horizontal" class="w-5 h-5" />
-            </span>
-          </template>
-        </UPageCard>
+        <!-- No double bookings -->
+        <article class="feature">
+          <div class="feature__visual" aria-hidden="true">
+            <div class="relative w-full h-[72px]">
+              <span class="fv-bar fv-bar--booked absolute left-0 top-0 w-[62%]">10:00 Anderson</span>
+              <span class="fv-bar fv-bar--rejected absolute right-0 top-10 w-[58%]">10:30 rejected · overlap</span>
+            </div>
+          </div>
+          <h3 class="feature__title">
+            No double bookings
+          </h3>
+          <p class="feature__text">
+            Set overlap rules once and Zap rejects any schedule that would collide with an existing one.
+          </p>
+        </article>
 
-        <UPageCard variant="subtle" spotlight spotlight-color="primary" title="Flexible slot strategy" description="Tailor durations, buffers, and filters to match how your business actually schedules.">
-          <template #leading>
-            <span class="icon-chip icon-chip--green">
-              <UIcon name="i-heroicons-clock" class="w-5 h-5" />
-            </span>
-          </template>
-        </UPageCard>
-      </UPageGrid>
+        <!-- Slots shaped to your rules -->
+        <article class="feature">
+          <div class="feature__visual" aria-hidden="true">
+            <div class="flex items-center gap-1 w-full">
+              <span class="fv-bar fv-bar--booked" style="flex: 4">60 min</span>
+              <span class="fv-bar fv-bar--buffer" style="flex: 1">15</span>
+              <span class="fv-bar fv-bar--booked" style="flex: 4">60 min</span>
+              <span class="fv-bar fv-bar--buffer" style="flex: 1">15</span>
+            </div>
+          </div>
+          <h3 class="feature__title">
+            Slots shaped to your rules
+          </h3>
+          <p class="feature__text">
+            Choose durations, buffers and filters to match how the business really schedules.
+          </p>
+        </article>
+      </div>
     </template>
   </UPageSection>
 </template>

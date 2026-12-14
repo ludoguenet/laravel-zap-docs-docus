@@ -2,70 +2,55 @@
 const { data: installSnippet } = await useAsyncData('landing-install-snippet', () =>
   queryCollection('docs').path('/_snippets/install').first()
 )
+
+const steps = [
+  { title: 'Publish the migrations', command: 'php artisan vendor:publish --tag="zap-migrations"' },
+  { title: 'Run them', command: 'php artisan migrate' },
+  { title: 'Add the trait to a model', command: 'use HasSchedules;' },
+]
 </script>
 
 <template>
   <UPageSection
     id="install"
-    headline="Go live faster"
     class="landing-section"
     :ui="{
       container: 'max-w-6xl py-0 sm:py-0 lg:py-0',
-      header: 'max-w-3xl',
+      header: 'max-w-2xl',
       headline: 'justify-start',
-      title: 'text-left',
+      title: 'text-left font-medium',
       description: 'text-left',
     }"
   >
+    <template #headline>
+      <span class="landing-eyebrow">Installation</span>
+    </template>
+
     <template #title>
-      From install to your first bookable calendar <span class="text-gradient">in minutes.</span>
+      From composer require to a bookable model in three steps
     </template>
 
     <template #description>
-      Add scheduling to your existing Laravel models without rebuilding your product architecture.
+      Zap adds scheduling to the models you already have, so nothing in your app needs to be restructured.
     </template>
 
     <template #body>
-      <div class="grid gap-10 md:gap-14 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start">
-        <!-- Three step mini-guide -->
-        <ol class="step-list space-y-8 text-sm theme-text">
-          <li class="flex items-start gap-3">
-            <UBadge label="1" size="lg" variant="solid" color="primary" class="relative z-10 rounded-full size-8 shrink-0 justify-center p-0" />
-            <div>
-              <p class="font-semibold theme-text">
-                Set up the schema
+      <div class="grid gap-12 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start">
+        <ol class="step-list space-y-8">
+          <li v-for="(step, index) in steps" :key="step.title" class="flex items-start gap-4">
+            <span class="step-number">{{ index + 1 }}</span>
+            <div class="pt-1">
+              <p class="text-sm font-medium theme-text">
+                {{ step.title }}
               </p>
-              <p class="mt-2 text-xs theme-text-muted font-mono">
-                php artisan vendor:publish --tag="zap-migrations"
-              </p>
-            </div>
-          </li>
-          <li class="flex items-start gap-3">
-            <UBadge label="2" size="lg" variant="solid" color="primary" class="relative z-10 rounded-full size-8 shrink-0 justify-center p-0" />
-            <div>
-              <p class="font-semibold theme-text">
-                Apply and launch
-              </p>
-              <p class="mt-2 text-xs theme-text-muted font-mono">
-                php artisan migrate
-              </p>
-            </div>
-          </li>
-          <li class="flex items-start gap-3">
-            <UBadge label="3" size="lg" variant="solid" color="primary" class="relative z-10 rounded-full size-8 shrink-0 justify-center p-0" />
-            <div>
-              <p class="font-semibold theme-text">
-                Activate scheduling
-              </p>
-              <p class="mt-2 text-xs theme-text-muted font-mono">
-                use HasSchedules
+              <p class="mt-2 text-xs theme-text-muted font-mono break-all">
+                {{ step.command }}
               </p>
             </div>
           </li>
         </ol>
 
-        <!-- Install snippet rendered via @nuxt/content (Docus) -->
-        <div class="rounded-xl overflow-hidden">
+        <div>
           <ContentRenderer
             v-if="installSnippet"
             :value="installSnippet"
