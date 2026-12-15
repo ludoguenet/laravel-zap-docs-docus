@@ -1,16 +1,37 @@
 <script setup lang="ts">
-const steps = [
-  { title: 'Require the package', code: 'composer require laraveljutsu/zap' },
-  { title: 'Publish and run the migrations', code: 'php artisan vendor:publish \\\n    --tag=zap-migrations\nphp artisan migrate' },
-  { title: 'Add the trait to a model', code: 'use Zap\\Models\\Concerns\\HasSchedules;\n\nclass Doctor extends Model\n{\n    use HasSchedules;\n}' },
+// [text, token class]: k = keyword/command, s = string/argument, n = class name, c = punctuation
+type Token = [text: string, kind?: 'k' | 's' | 'n' | 'c']
+
+const steps: { title: string, tokens: Token[] }[] = [
+  {
+    title: 'Require the package',
+    tokens: [['composer', 'k'], [' require '], ['laraveljutsu/zap', 's']],
+  },
+  {
+    title: 'Publish and run the migrations',
+    tokens: [
+      ['php', 'k'], [' artisan vendor:publish '], ['\\', 'c'], ['\n    '], ['--tag', 'n'], ['='], ['zap-migrations', 's'],
+      ['\n'], ['php', 'k'], [' artisan migrate'],
+    ],
+  },
+  {
+    title: 'Add the trait to a model',
+    tokens: [
+      ['use', 'k'], [' Zap\\Models\\Concerns\\'], ['HasSchedules', 'n'], [';\n\n'],
+      ['class', 'k'], [' '], ['Doctor', 'n'], [' '], ['extends', 'k'], [' '], ['Model', 'n'], ['\n{\n    '],
+      ['use', 'k'], [' '], ['HasSchedules', 'n'], [';\n}'],
+    ],
+  },
 ]
+
+const source = (tokens: Token[]) => tokens.map(([text]) => text).join('')
 
 const copied = ref(-1)
 let timer: ReturnType<typeof setTimeout> | undefined
 
 async function copy(index: number) {
   try {
-    await navigator.clipboard.writeText(steps[index]!.code)
+    await navigator.clipboard.writeText(source(steps[index]!.tokens))
   } catch {
     return
   }
@@ -34,7 +55,7 @@ onBeforeUnmount(() => clearTimeout(timer))
       <ol class="steps-list">
         <li v-for="(step, i) in steps" :key="step.title" class="step">
           <h3>{{ step.title }}</h3>
-          <pre class="code" tabindex="0">{{ step.code }}</pre>
+          <pre class="code" tabindex="0"><span v-for="([text, kind], t) in step.tokens" :key="t" :class="kind">{{ text }}</span></pre>
           <button type="button" class="copy" :aria-label="`Copy: ${step.title}`" @click="copy(i)">
             <UIcon :name="copied === i ? 'i-lucide-check' : 'i-lucide-copy'" class="size-4" />
             <span aria-live="polite">{{ copied === i ? 'Copied' : 'Copy' }}</span>
