@@ -20,7 +20,9 @@ const columns = [
     title: 'Social',
     links: [
       { label: 'GitHub', href: 'https://github.com/ludoguenet/laravel-zap' },
-      { label: 'X', href: 'https://x.com/LudovicGuenet' },
+      { label: 'Bluesky', href: 'https://bsky.app/profile/laraveljutsu.bsky.social' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ludoguenet' },
+      { label: 'YouTube', href: 'https://www.youtube.com/@ludovicguenet' },
     ],
   },
 ]

@@ -12,7 +12,9 @@ export default defineNuxtPlugin(() => {
     logo: `${siteUrl}/logo.png`,
     description: 'Flexible schedule management for modern Laravel applications',
     sameAs: [
-      'https://twitter.com/LudovicGuenet',
+      'https://bsky.app/profile/laraveljutsu.bsky.social',
+      'https://www.linkedin.com/in/ludoguenet',
+      'https://www.youtube.com/@ludovicguenet',
       'https://github.com/ludoguenet/laravel-zap',
     ],
   }
@@ -64,7 +66,7 @@ export default defineNuxtPlugin(() => {
     author: {
       '@type': 'Person',
       name: 'Ludovic Guénet',
-      url: 'https://twitter.com/LudovicGuenet',
+      url: 'https://github.com/ludoguenet',
     },
   }
 
@@ -83,7 +85,7 @@ export default defineNuxtPlugin(() => {
       author: {
         '@type': 'Person',
         name: 'Ludovic Guénet',
-        url: 'https://twitter.com/LudovicGuenet',
+        url: 'https://github.com/ludoguenet',
       },
       publisher: {
         '@type': 'Organization',

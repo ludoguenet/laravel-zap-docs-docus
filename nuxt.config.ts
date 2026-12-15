@@ -37,7 +37,9 @@ export default defineNuxtConfig({
             logo: 'https://laravel-zap.com/logo.png',
             sameAs: [
                 'https://github.com/ludoguenet/laravel-zap',
-                'https://twitter.com/LudovicGuenet',
+                'https://bsky.app/profile/laraveljutsu.bsky.social',
+                'https://www.linkedin.com/in/ludoguenet',
+                'https://www.youtube.com/@ludovicguenet',
             ],
         },
     },

@@ -97,7 +97,9 @@ export default defineAppConfig({
     description: 'Flexible schedule and calendar management for modern Laravel applications. Manage availabilities, appointments, blocked times and custom schedules.',
     image: '/social-card.png',
     socials: {
-      twitter: 'LudovicGuenet',
+      bluesky: 'https://bsky.app/profile/laraveljutsu.bsky.social',
+      linkedin: 'https://www.linkedin.com/in/ludoguenet',
+      youtube: 'https://www.youtube.com/@ludovicguenet',
       github: 'ludoguenet/laravel-zap',
     },
     github: {
