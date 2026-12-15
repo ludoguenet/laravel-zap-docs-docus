@@ -38,12 +38,6 @@ const colorModeIcon = computed(() => {
 })
 
 const { formattedDownloads, isLoading } = useZapDownloads()
-
-const socialLinks = [
-  { label: 'Bluesky', icon: 'i-simple-icons-bluesky', to: 'https://bsky.app/profile/laraveljutsu.bsky.social' },
-  { label: 'LinkedIn', icon: 'i-simple-icons-linkedin', to: 'https://www.linkedin.com/in/ludoguenet' },
-  { label: 'YouTube', icon: 'i-simple-icons-youtube', to: 'https://www.youtube.com/@ludovicguenet' },
-]
 </script>
 
 <template>
@@ -100,17 +94,15 @@ const socialLinks = [
 
         <!-- Hidden on mobile/tablet, shown on desktop -->
         <UButton
-          v-for="social in socialLinks"
-          :key="social.label"
-          :to="social.to"
+          to="https://www.linkedin.com/in/ludoguenet"
           target="_blank"
           rel="noopener"
           color="neutral"
           variant="ghost"
           class="hidden lg:inline-flex items-center gap-2"
-          :aria-label="social.label"
+          aria-label="LinkedIn"
         >
-          <UIcon :name="social.icon" class="w-4 h-4" />
+          <UIcon name="i-simple-icons-linkedin" class="w-4 h-4" />
         </UButton>
 
         <UButton
