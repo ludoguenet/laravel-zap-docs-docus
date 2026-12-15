@@ -53,10 +53,27 @@ const { formattedDownloads, isLoading } = useZapDownloads()
     </template>
 
     <template #right>
-      <div class="inline-flex items-center gap-2">
+      <div class="inline-flex items-center gap-1">
+        <UButton
+          to="/docs/getting-started/introduction"
+          color="neutral"
+          variant="ghost"
+          class="hidden font-semibold lg:inline-flex"
+        >
+          Docs
+        </UButton>
+        <UButton
+          to="/docs/guides/schedule-patterns"
+          color="neutral"
+          variant="ghost"
+          class="hidden font-semibold lg:inline-flex"
+        >
+          Patterns
+        </UButton>
+
         <span
           v-if="!isLoading && formattedDownloads"
-          class="hidden lg:inline-flex items-center gap-2 px-2 text-xs font-mono tabular-nums theme-text-muted"
+          class="hidden lg:inline-flex items-center gap-2 px-2 text-sm tabular-nums text-muted"
           :title="`${formattedDownloads} Packagist downloads`"
         >
           <UIcon name="i-lucide-download" class="size-4" />
@@ -69,7 +86,7 @@ const { formattedDownloads, isLoading } = useZapDownloads()
           rel="noopener"
           color="neutral"
           variant="ghost"
-          class="header-icon-button inline-flex items-center gap-2"
+          class="inline-flex items-center gap-2"
           aria-label="GitHub"
         >
           <UIcon name="i-simple-icons-github" class="w-4 h-4" />
@@ -82,7 +99,7 @@ const { formattedDownloads, isLoading } = useZapDownloads()
           rel="noopener"
           color="neutral"
           variant="ghost"
-          class="header-icon-button hidden lg:inline-flex items-center gap-2"
+          class="hidden lg:inline-flex items-center gap-2"
           aria-label="X (Twitter)"
         >
           <UIcon name="i-simple-icons-x" class="w-4 h-4" />
@@ -91,7 +108,7 @@ const { formattedDownloads, isLoading } = useZapDownloads()
         <UButton
           color="neutral"
           variant="ghost"
-          class="header-icon-button inline-flex items-center justify-center"
+          class="inline-flex items-center justify-center"
           :aria-label="`Color mode: ${colorMode.preference}`"
           @click="toggleColorMode"
         >

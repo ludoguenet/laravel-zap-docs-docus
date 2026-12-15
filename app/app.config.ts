@@ -1,7 +1,7 @@
 export default defineAppConfig({
   ui: {
     colors: {
-      primary: 'orange',
+      primary: 'amber',
       secondary: 'red',
       neutral: 'stone',
     },
@@ -16,11 +16,11 @@ export default defineAppConfig({
       pre: {
         slots: {
           root: 'relative group',
-          header: 'flex items-center gap-1.5 border border-muted bg-default border-b-0 relative rounded-t-md px-4 py-3',
+          header: 'flex items-center gap-1.5 border border-muted bg-elevated border-b-0 relative rounded-t-xl px-4 py-3',
           filename: 'text-default text-sm/6',
           icon: 'size-4 shrink-0',
           copy: 'absolute top-[11px] right-[11px] lg:opacity-0 lg:group-hover:opacity-100 transition',
-          base: 'group font-mono text-sm/6 border border-muted bg-muted rounded-md px-4 py-3 whitespace-pre-wrap break-words overflow-x-auto focus:outline-none'
+          base: 'group font-mono text-sm/6 border border-muted bg-muted rounded-xl px-5 py-4 whitespace-pre-wrap break-words overflow-x-auto focus:outline-none'
         }
       },
       codeIcon: {

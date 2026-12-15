@@ -11,16 +11,16 @@
     "prepare": "npx skilld prepare || true"
   },
   "dependencies": {
-    "@nuxt/content": "^3.7.1",
-    "@nuxt/eslint": "^1.9.0",
-    "@nuxt/image": "^1.11.0",
-    "@nuxt/ui": "^4.1.0",
-    "@nuxtjs/seo": "^5.0.2",
-    "@vueuse/core": "^14.1.0",
-    "better-sqlite3": "^12.2.0",
-    "docus": "latest",
-    "eslint": "^9.38.0",
-    "nuxt": "^4.4.0",
+    "@nuxt/content": "^3.17.0",
+    "@nuxt/eslint": "^1.17.0",
+    "@nuxt/image": "^2.2.1",
+    "@nuxt/ui": "^4.13.2",
+    "@nuxtjs/seo": "^6.2.0",
+    "@vueuse/core": "^15.1.0",
+    "better-sqlite3": "^13.2.0",
+    "docus": "^5.15.1",
+    "eslint": "^10.17.0",
+    "nuxt": "^4.7.1",
     "typescript": "^5.9.3"
   }
 }

@@ -1,74 +1,48 @@
 <script setup lang="ts">
 const examples = [
   {
-    label: 'Doctor appointments',
-    icon: 'i-lucide-stethoscope',
-    title: 'Practitioner calendars',
-    description: 'Keep practitioner calendars accurate and show patients only the slots they can actually book.',
+    title: 'Doctor appointments',
+    description: 'Patients only see the slots they can actually book.',
     to: '/docs/guides/real-world-examples#doctor-appointment-system',
+    bars: [['slot', 0, 12.5], ['appointment', 12.5, 25], ['blocked', 37.5, 12.5], ['slot', 50, 25], ['appointment', 75, 12.5], ['slot', 87.5, 12.5]],
   },
   {
-    label: 'Meeting rooms',
-    icon: 'i-lucide-door-open',
-    title: 'Shared rooms without collisions',
-    description: 'Coordinate shared spaces and stop two teams from booking the same room at the same time.',
+    title: 'Meeting rooms',
+    description: 'Two teams can never hold the same room at the same time.',
     to: '/docs/guides/real-world-examples#meeting-room-booking',
+    bars: [['appointment', 0, 25], ['slot', 25, 12.5], ['appointment', 37.5, 37.5], ['slot', 75, 25]],
   },
   {
-    label: 'Shift management',
-    icon: 'i-lucide-users',
-    title: 'Shift coverage at a glance',
-    description: 'Plan rotations and time off once, then check who is available for any period.',
+    title: 'Employee shifts',
+    description: 'Plan rotations and time off, then check who is available.',
     to: '/docs/guides/real-world-examples#employee-shift-management',
+    bars: [['slot', 0, 50], ['blocked', 50, 12.5], ['slot', 62.5, 37.5]],
   },
-]
+] as const
 </script>
 
 <template>
-  <UPageSection
-    id="examples"
-    class="landing-section landing-section--divider"
-    :ui="{
-      container: 'max-w-6xl py-0 sm:py-0 lg:py-0',
-      header: 'max-w-2xl',
-      headline: 'justify-start',
-      title: 'text-left font-medium',
-      description: 'text-left',
-    }"
-  >
-    <template #headline>
-      <span class="landing-eyebrow">Use cases</span>
-    </template>
-
-    <template #title>
-      One scheduling engine for clinics, rooms and shifts
-    </template>
-
-    <template #description>
-      The same models and rules cover healthcare, shared spaces and team planning.
-    </template>
-
-    <template #body>
-      <UPageGrid>
-        <UPageCard
-          v-for="example in examples"
-          :key="example.title"
-          variant="outline"
-          :to="example.to"
-          :title="example.title"
-          :description="example.description"
-          :ui="{ title: 'font-medium' }"
-        >
-          <template #leading>
-            <div class="flex items-center gap-3">
-              <span class="icon-chip">
-                <UIcon :name="example.icon" class="size-[18px]" />
-              </span>
-              <span class="label-secondary">{{ example.label }}</span>
-            </div>
-          </template>
-        </UPageCard>
-      </UPageGrid>
-    </template>
-  </UPageSection>
+  <section id="examples" class="band !pt-0">
+    <div class="wrap">
+      <h2 class="h-section max-w-3xl">
+        The same engine runs clinics, rooms and shifts
+      </h2>
+      <div class="cases">
+        <NuxtLink v-for="example in examples" :key="example.title" :to="example.to" class="case">
+          <h3>{{ example.title }}</h3>
+          <p>{{ example.description }}</p>
+          <div class="lane__track" aria-hidden="true">
+            <span
+              v-for="[kind, left, width] in example.bars"
+              :key="left"
+              class="bar"
+              :class="`bar--${kind}`"
+              :style="{ left: `${left}%`, width: `${width}%` }"
+            />
+          </div>
+          <UIcon name="i-lucide-arrow-right" class="hidden size-6 text-highlighted lg:block" />
+        </NuxtLink>
+      </div>
+    </div>
+  </section>
 </template>

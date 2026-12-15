@@ -1,62 +1,46 @@
 <script setup lang="ts">
-const { data: installSnippet } = await useAsyncData('landing-install-snippet', () =>
-  queryCollection('docs').path('/_snippets/install').first()
-)
-
 const steps = [
-  { title: 'Publish the migrations', command: 'php artisan vendor:publish --tag="zap-migrations"' },
-  { title: 'Run them', command: 'php artisan migrate' },
-  { title: 'Add the trait to a model', command: 'use HasSchedules;' },
+  { title: 'Require the package', code: 'composer require laraveljutsu/zap' },
+  { title: 'Publish and run the migrations', code: 'php artisan vendor:publish \\\n    --tag=zap-migrations\nphp artisan migrate' },
+  { title: 'Add the trait to a model', code: 'use Zap\\Models\\Concerns\\HasSchedules;\n\nclass Doctor extends Model\n{\n    use HasSchedules;\n}' },
 ]
+
+const copied = ref(-1)
+let timer: ReturnType<typeof setTimeout> | undefined
+
+async function copy(index: number) {
+  try {
+    await navigator.clipboard.writeText(steps[index]!.code)
+  } catch {
+    return
+  }
+  copied.value = index
+  clearTimeout(timer)
+  timer = setTimeout(() => (copied.value = -1), 2000)
+}
+
+onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>
-  <UPageSection
-    id="install"
-    class="landing-section"
-    :ui="{
-      container: 'max-w-6xl py-0 sm:py-0 lg:py-0',
-      header: 'max-w-2xl',
-      headline: 'justify-start',
-      title: 'text-left font-medium',
-      description: 'text-left',
-    }"
-  >
-    <template #headline>
-      <span class="landing-eyebrow">Installation</span>
-    </template>
-
-    <template #title>
-      From composer require to a bookable model in three steps
-    </template>
-
-    <template #description>
-      Zap adds scheduling to the models you already have, so nothing in your app needs to be restructured.
-    </template>
-
-    <template #body>
-      <div class="grid gap-12 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start">
-        <ol class="step-list space-y-8">
-          <li v-for="(step, index) in steps" :key="step.title" class="flex items-start gap-4">
-            <span class="step-number">{{ index + 1 }}</span>
-            <div class="pt-1">
-              <p class="text-sm font-medium theme-text">
-                {{ step.title }}
-              </p>
-              <p class="mt-2 text-xs theme-text-muted font-mono break-all">
-                {{ step.command }}
-              </p>
-            </div>
-          </li>
-        </ol>
-
-        <div>
-          <ContentRenderer
-            v-if="installSnippet"
-            :value="installSnippet"
-          />
-        </div>
-      </div>
-    </template>
-  </UPageSection>
+  <section id="install" class="band band--ink scroll-mt-16">
+    <div class="wrap">
+      <h2 class="h-section max-w-3xl">
+        Bookable in three steps
+      </h2>
+      <p class="lede">
+        Zap adds schedules to the models you already have. It needs PHP 8.5 and Laravel 12 or newer.
+      </p>
+      <ol class="steps-list">
+        <li v-for="(step, i) in steps" :key="step.title" class="step">
+          <h3>{{ step.title }}</h3>
+          <pre class="code" tabindex="0">{{ step.code }}</pre>
+          <button type="button" class="copy" :aria-label="`Copy: ${step.title}`" @click="copy(i)">
+            <UIcon :name="copied === i ? 'i-lucide-check' : 'i-lucide-copy'" class="size-4" />
+            <span aria-live="polite">{{ copied === i ? 'Copied' : 'Copy' }}</span>
+          </button>
+        </li>
+      </ol>
+    </div>
+  </section>
 </template>

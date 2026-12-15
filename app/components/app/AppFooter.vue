@@ -27,23 +27,19 @@ const columns = [
 </script>
 
 <template>
-  <footer class="footer-shell py-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <footer class="py-16">
+    <div class="wrap">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
         <div class="max-w-sm">
-          <img
-            src="/logo.png"
-            class="h-10 w-auto"
-            alt="Laravel Zap"
-          >
-          <p class="mt-4 text-sm leading-relaxed theme-text-muted">
+          <AppHeaderLogo />
+          <p class="mt-4 text-sm leading-relaxed text-muted">
             Schedules, availability and bookable slots for Laravel. Open source and actively maintained.
           </p>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
           <div v-for="column in columns" :key="column.title">
-            <h3 class="text-sm font-medium theme-text">
+            <h3 class="text-sm font-semibold text-highlighted">
               {{ column.title }}
             </h3>
             <ul class="mt-4 space-y-3">
@@ -70,17 +66,17 @@ const columns = [
         </div>
       </div>
 
-      <div class="mt-12 pt-8 border-t theme-border flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-xs theme-text-muted">
+      <div class="mt-12 pt-8 border-t border-default flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-muted">
           © {{ new Date().getFullYear() }} Laravel Zap
         </p>
-        <p class="text-xs theme-text-muted">
+        <p class="text-sm text-muted">
           Need a booking app built?
           <a
             href="https://goblin-studio.com"
             target="_blank"
             rel="noopener"
-            class="font-medium theme-text underline decoration-[var(--ui-border-accented)] underline-offset-4 hover:decoration-current"
+            class="font-semibold text-highlighted underline decoration-[var(--ui-border-accented)] underline-offset-4 hover:decoration-current"
           >Goblin Studio</a>, French agency
         </p>
       </div>

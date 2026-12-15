@@ -1,85 +1,58 @@
 <template>
-  <UPageSection
-    id="features"
-    class="landing-section landing-section--divider"
-    :ui="{
-      container: 'max-w-6xl py-0 sm:py-0 lg:py-0',
-      header: 'max-w-2xl',
-      headline: 'justify-start',
-      title: 'text-left font-medium',
-      description: 'text-left',
-    }"
-  >
-    <template #headline>
-      <span class="landing-eyebrow">Features</span>
-    </template>
+  <section class="band band--quiet">
+    <div class="wrap">
+      <h2 class="h-section max-w-3xl">
+        Keep the time logic out of your controllers
+      </h2>
 
-    <template #title>
-      The scheduling rules a booking calendar needs, in one engine
-    </template>
-
-    <template #description>
-      Keep time logic out of your controllers and let one package answer who is free and when.
-    </template>
-
-    <template #body>
-      <div class="grid gap-4 md:grid-cols-3">
-        <!-- Availability becomes bookable slots -->
-        <article class="feature">
-          <div class="feature__visual" aria-hidden="true">
-            <div class="flex flex-col gap-2 w-full">
-              <div class="flex gap-1">
-                <span class="fv-bar fv-bar--open" style="flex: 3">09:00–12:00</span>
-                <span class="fv-bar fv-bar--blocked" style="flex: 1" />
-                <span class="fv-bar fv-bar--open" style="flex: 3">13:00–17:00</span>
-              </div>
-              <div class="flex gap-1">
-                <span v-for="t in ['09:00', '10:00', '11:00', '13:00', '14:00']" :key="t" class="fv-chip time">{{ t }}</span>
-              </div>
+      <div class="facts">
+        <article class="fact fact--wide">
+          <div class="fact__pic" aria-hidden="true">
+            <div class="lane__track">
+              <span class="bar bar--appointment" style="left: 12.5%; width: 37.5%">10:00 Anderson</span>
+            </div>
+            <div class="lane__track">
+              <span class="bar bar--rejected" style="left: 31.25%; width: 37.5%">Rejected</span>
             </div>
           </div>
-          <h3 class="feature__title">
-            Availability becomes bookable slots
-          </h3>
-          <p class="feature__text">
-            Combine working hours, blocked periods and existing appointments into the slots your users can actually book.
-          </p>
+          <div>
+            <h3>Double bookings are rejected</h3>
+            <p>Appointments and blocked time are exclusive, so a schedule that collides with one is refused before it is saved.</p>
+          </div>
         </article>
 
-        <!-- No double bookings -->
-        <article class="feature">
-          <div class="feature__visual" aria-hidden="true">
-            <div class="relative w-full h-[72px]">
-              <span class="fv-bar fv-bar--booked absolute left-0 top-0 w-[62%]">10:00 Anderson</span>
-              <span class="fv-bar fv-bar--rejected absolute right-0 top-10 w-[58%]">10:30 rejected · overlap</span>
-            </div>
+        <article class="fact fact--zap">
+          <UIcon name="i-lucide-skip-forward" class="size-10 text-[var(--ink)]" />
+          <div>
+            <h3>Jump to the next free slot</h3>
+            <p>getNextBookableSlot() searches up to a year ahead.</p>
           </div>
-          <h3 class="feature__title">
-            No double bookings
-          </h3>
-          <p class="feature__text">
-            Set overlap rules once and Zap rejects any schedule that would collide with an existing one.
-          </p>
         </article>
 
-        <!-- Slots shaped to your rules -->
-        <article class="feature">
-          <div class="feature__visual" aria-hidden="true">
-            <div class="flex items-center gap-1 w-full">
-              <span class="fv-bar fv-bar--booked" style="flex: 4">60 min</span>
-              <span class="fv-bar fv-bar--buffer" style="flex: 1">15</span>
-              <span class="fv-bar fv-bar--booked" style="flex: 4">60 min</span>
-              <span class="fv-bar fv-bar--buffer" style="flex: 1">15</span>
+        <article class="fact">
+          <UIcon name="i-lucide-tags" class="size-10 text-highlighted" />
+          <div>
+            <h3>Carry your own data</h3>
+            <p>Attach a patient ID, a room or a type with withMetadata().</p>
+          </div>
+        </article>
+
+        <article class="fact fact--wide">
+          <div class="fact__pic" aria-hidden="true">
+            <div class="lane__track">
+              <span class="bar bar--slot" style="left: 0; width: 25%">60 min</span>
+              <span class="bar bar--blocked" style="left: 25%; width: 6.25%" />
+              <span class="bar bar--slot" style="left: 31.25%; width: 25%">60 min</span>
+              <span class="bar bar--blocked" style="left: 56.25%; width: 6.25%" />
+              <span class="bar bar--slot" style="left: 62.5%; width: 25%">60 min</span>
             </div>
           </div>
-          <h3 class="feature__title">
-            Slots shaped to your rules
-          </h3>
-          <p class="feature__text">
-            Choose durations, buffers and filters to match how the business really schedules.
-          </p>
+          <div>
+            <h3>Leave breathing room between slots</h3>
+            <p>Ask for any length and any buffer. The same availability can serve 20-minute check-ups and two-hour sessions.</p>
+          </div>
         </article>
       </div>
-    </template>
-  </UPageSection>
+    </div>
+  </section>
 </template>

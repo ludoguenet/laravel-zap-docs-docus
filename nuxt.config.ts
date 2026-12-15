@@ -44,6 +44,10 @@ export default defineNuxtConfig({
     ogImage: {
         enabled: true,
     },
+    // Docus already serves llms.txt, markdown pages and the MCP endpoint
+    aiReady: {
+        enabled: false,
+    },
 
     // Use layer-relative alias so Nuxt resolves from /app
     css: ['~/assets/css/main.css'],
@@ -110,7 +114,7 @@ export default defineNuxtConfig({
             ],
             meta: [
                 { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-                { name: 'theme-color', content: '#f7f4ee' },
+                { name: 'theme-color', content: '#ffbb22' },
 
                 // PWA
                 { name: 'mobile-web-app-capable', content: 'yes' },
@@ -127,7 +131,7 @@ export default defineNuxtConfig({
     },
     fonts: {
         families: [
-            { name: 'Inter', provider: 'google', weights: [400, 500, 600] },
+            { name: 'Hanken Grotesk', provider: 'google', weights: [400, 500, 600, 700, 800] },
             { name: 'JetBrains Mono', provider: 'google', weights: [400, 500] },
         ],
     },
@@ -136,8 +140,8 @@ export default defineNuxtConfig({
             markdown: {
                 highlight: {
                     theme: {
-                        light: 'material-theme-lighter',
-                        dark: 'material-theme-palenight'
+                        light: 'github-light',
+                        dark: 'github-dark'
                     },
                     langs: ['json', 'js', 'ts', 'html', 'css', 'vue', 'shell', 'mdc', 'md', 'yaml', 'php']
                 }

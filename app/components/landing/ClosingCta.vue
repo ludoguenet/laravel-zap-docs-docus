@@ -1,26 +1,22 @@
 <template>
-  <UPageSection
-    id="cta"
-    class="landing-section landing-section--divider"
-    :ui="{ container: 'max-w-6xl py-0 sm:py-0 lg:py-0' }"
-  >
-    <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-      <div class="max-w-xl">
-        <h2 class="text-3xl md:text-4xl font-medium tracking-tight theme-text text-balance">
-          Add scheduling to your Laravel app
-        </h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed theme-text-muted">
-          Install Laravel Zap and go from an empty model to bookable slots without building scheduling infrastructure yourself.
-        </p>
+  <section id="cta" class="band band--zap">
+    <div class="wrap">
+      <h2 class="max-w-4xl text-balance text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-none tracking-[-0.04em]">
+        Add scheduling to your Laravel app today
+      </h2>
+      <div class="hero__actions !mt-8">
+        <NuxtLink to="/docs/getting-started/installation" class="btn btn--solid">
+          Read the installation guide
+        </NuxtLink>
+        <a href="https://github.com/ludoguenet/laravel-zap" target="_blank" rel="noopener" class="btn btn--line">
+          View on GitHub
+        </a>
       </div>
-      <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <UButton to="#install" color="neutral" variant="solid" size="xl" trailing-icon="i-lucide-arrow-right">
-          Get started
-        </UButton>
-        <UButton to="/docs/getting-started/introduction" color="neutral" variant="outline" size="xl">
-          Read the docs
-        </UButton>
-      </div>
+      <p id="agency" class="mt-14 max-w-[60ch] border-t-2 border-current pt-6 text-lg">
+        Want it built for you?
+        <a href="https://goblin-studio.com" target="_blank" rel="noopener" class="font-bold underline decoration-2 underline-offset-4">Goblin Studio</a>,
+        a French agency, can design and build your booking platform.
+      </p>
     </div>
-  </UPageSection>
+  </section>
 </template>

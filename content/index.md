@@ -10,20 +10,20 @@ seo:
 :::LandingHero
 :::
 
-:::LandingCoreConcepts
+:::LandingRecurrence
 :::
 
 :::LandingFeatures
 :::
 
-:::LandingRealWorldExamples
-:::
-
 :::LandingCallToAction
 :::
 
-:::LandingClosingCta
+:::LandingRealWorldExamples
 :::
 
-:::LandingAgency
+:::LandingCoreConcepts
+:::
+
+:::LandingClosingCta
 :::
