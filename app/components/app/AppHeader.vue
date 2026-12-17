@@ -94,15 +94,15 @@ const { formattedDownloads, isLoading } = useZapDownloads()
 
         <!-- Hidden on mobile/tablet, shown on desktop -->
         <UButton
-          to="https://www.linkedin.com/in/ludoguenet"
+          to="https://x.com/LudovicGuenet"
           target="_blank"
           rel="noopener"
           color="neutral"
           variant="ghost"
           class="hidden lg:inline-flex items-center gap-2"
-          aria-label="LinkedIn"
+          aria-label="X (Twitter)"
         >
-          <UIcon name="i-simple-icons-linkedin" class="w-4 h-4" />
+          <UIcon name="i-simple-icons-x" class="w-4 h-4" />
         </UButton>
 
         <UButton
